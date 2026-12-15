@@ -1,5 +1,7 @@
 # CoreX Drilling Digital Presence — B2B Industrial Website & Lead Analytics Demo
 
+![CoreX Drilling Digital Presence — Product Preview](docs/screenshots/product-preview.jpg)
+
 > **Portfolio Disclaimer:** CoreX Drilling is a **fictional exploration-drilling company** created strictly as a technical B2B web, SEO, and lead-analytics portfolio demonstration. It is **not** commissioned work for CoreX or any real entity.
 
 ## Positioning & Outcome Separation
@@ -17,45 +19,49 @@ All historical metrics in the Analytics Dashboard and pre-seeded CRM rows are ex
 
 ---
 
-## Implemented Scope
+## Screenshots of Main Functions
 
-1. **Multilingual Web Delivery (`EN / RU / KK`)**
-   - URL-prefixed routing (`/en`, `/ru`, `/kk`) with a preserved-path language switcher in the header.
-   - Domain-accurate exploration drilling terminology in English, Russian, and Kazakh.
+### 1. Multilingual B2B Home & Capabilities (`/en`, `/ru`, `/kk`)
+URL-prefixed localization with preserved-path language switching (`EN | RU | KK`), industrial blueprint grid, and technical benchmark strip.
 
-2. **B2B Service Pages (`/[locale]/services/*`)**
-   - **Exploration Drilling:** Wireline Diamond Core (DDH) & Reverse Circulation (RC), depth capacities, survey logging.
-   - **Core Recovery:** Triple-tube `PQ3 / HQ3 / NQ3` coring, oriented core, RQD & chain-of-custody QA/QC.
-   - **Equipment & Fleet:** Track-mounted and modular rigs, closed-loop mud recirculation, digital telemetry.
-   - **Safety & HSE:** ISO 45001-aligned protocols, pre-shift JSA, Stop-Work Authority, spill containment.
-   - **Project Workflow:** 5-stage execution from tender desk review to pad rehabilitation.
+![Home Page (English)](docs/screenshots/01-home-en.png)
 
-3. **Technical SEO**
-   - Semantic HTML5 structure (`header`, `nav`, `main`, `article`, `footer`).
-   - Per-route `generateMetadata` with `canonical` and `hreflang` (`en`, `ru`, `kk`, `x-default`).
-   - Dynamic `/sitemap.xml` (`src/app/sitemap.ts`) and `/robots.txt` (`src/app/robots.ts`).
-   - JSON-LD structured data (`Organization`, `Service`, `BreadcrumbList`, `FAQPage`).
+### 2. Localized Technical Service Pages (`/ru/services/core-recovery`)
+Five domain-specific service pages (Exploration Drilling, Core Recovery, Equipment & Fleet, HSE & Safety, Project Workflow) with specification tables, deliverables, FAQs, and JSON-LD structured data.
 
-4. **Lead Funnel & CRM-Style Lead Inbox (`/[locale]/contact`, `/[locale]/crm`)**
-   - Technical RFQ form with client + server-side Zod validation.
-   - Multi-layer spam protection: hidden honeypot (`website_url`), minimum dwell-time check (`>= 1.5s`), and sliding-window rate limiter.
-   - CRM Lead Inbox with pipeline status updates (`new`, `qualified`, `proposal_sent`, `archived`), status filtering, detail inspection, and CSV export.
+![Core Recovery Service Page (Russian)](docs/screenshots/02-service-core-recovery-ru.png)
 
-5. **Analytics Dashboard (`/[locale]/analytics`)**
-   - Clearly labeled `[SAMPLE DEMO DATA]` benchmark charts (traffic by source, sessions by language, conversion funnel).
-   - **Real-Time Session Event Stream** capturing live events (`page_view`, `language_switch`, `service_view`, `form_start`, `lead_submit_success`, `lead_submit_spam_blocked`) via `/api/events`.
+### 3. Lead Funnel & Validated RFQ Form (`/kk/contact`)
+Server-validated B2B quote request form (shown in Kazakh) with Zod schema checks, hidden honeypot trap, minimum dwell-time check, rate limiting, and `form_start` / `lead_submit_success` event tracking.
 
-6. **Content Plan & Portfolio Evidence (`/[locale]/content-plan`, `/[locale]/portfolio-evidence`)**
-   - Monthly B2B editorial calendar with UTM attribution tags.
-   - Two complete monthly post samples adapted for **LinkedIn (in English)**, **Instagram**, and **Telegram / Industry Channels**.
-   - System architecture diagram (SVG), SEO audit checklist, and Lighthouse verification instructions.
+![Quote Request Form (Kazakh)](docs/screenshots/03-quote-form-kk.png)
+
+### 4. Analytics Dashboard (`/en/analytics`)
+Separates `[SAMPLE DEMO DATA]` source/language benchmarks from the **Live Session Conversion Events** stream captured via `/api/events`.
+
+![B2B Lead Funnel & Event Analytics](docs/screenshots/04-analytics-dashboard.png)
+
+### 5. CRM-Style Lead Inbox (`/en/crm`)
+Displays `[LIVE DEMO]` submissions alongside `[SAMPLE]` records, with pipeline status updates (`PATCH /api/leads`), filtering, and CSV export.
+
+![CRM-Style Lead Inbox](docs/screenshots/05-crm-lead-inbox.png)
+
+### 6. B2B Content Plan & Multi-Channel Samples (`/en/content-plan`)
+Monthly editorial calendar with UTM attribution and two complete post samples adapted for LinkedIn (English), Instagram, and Telegram/industry channels.
+
+![Content Plan & Multi-Channel Samples](docs/screenshots/06-content-plan.png)
+
+### 7. Portfolio Evidence, Architecture & SEO Audit (`/en/portfolio-evidence`)
+Explicit technical vs. marketing outcome separation matrix, inline SVG system architecture diagram, technical SEO checklist, and Lighthouse verification instructions.
+
+![Portfolio Evidence & Architecture](docs/screenshots/07-portfolio-evidence.png)
 
 ---
 
 ## Tech Stack
 
 - **Framework:** Next.js 14 (App Router), React 18, TypeScript
-- **Styling:** Tailwind CSS (dark industrial blueprint theme, Cyrillic-ready `Inter` & `JetBrains Mono`)
+- **Styling:** Tailwind CSS (dark industrial slate & amber theme)
 - **Validation:** Zod
 - **Database Schema:** PostgreSQL (`db/schema.sql`) + zero-config in-memory demo runtime store for immediate local evaluation
 
